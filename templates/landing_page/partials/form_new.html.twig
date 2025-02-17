@@ -1,0 +1,262 @@
+<style type="text/css">
+    .form-error {
+        color: red;
+        font-weight: bold;
+        padding-bottom:10px;
+    }
+    .form-error ul {
+        margin:0;
+    }
+</style>
+
+<link rel="stylesheet" href="{{ asset('styles/checkout.css') }}" />
+<script src="https://js.stripe.com/v3/"></script>
+<script src="{{ asset('js/checkout2.js') }}" defer></script>
+
+{# Etape 2 #}
+<div class="card step_2">
+    <div class="card-content">
+        <span class="card-title color_product_primary center-align">Étape 2</span>
+        <p class="h6 center-align">Remplissez ce formulaire</p>
+        <div class="form-wrapper">
+            <div class="input-field">
+                <input type="text" name="{{ form.billingAddress.firstname.vars.full_name }}" required id="{{ form.billingAddress.firstname.vars.id }}">
+            
+                <label for="{{ form.billingAddress.firstname.vars.id }}">Prénom</label>
+
+                <div class="form-error">
+                    {{ form_errors(form.billingAddress.firstname)}}
+                </div>
+            </div>
+
+            <div class="input-field">
+                <input type="text" name="{{ form.billingAddress.lastname.vars.full_name }}" required id="{{ form.billingAddress.lastname.vars.id }}">
+            
+                <label for="{{ form.billingAddress.lastname.vars.id }}">Nom</label>
+
+                <div class="form-error">
+                    {{ form_errors(form.billingAddress.lastname)}}
+                </div>
+            </div>
+
+            <div class="input-field">
+                <input type="text" name="{{ form.billingAddress.address.vars.full_name }}" required id="{{ form.billingAddress.address.vars.id }}">
+            
+                <label for="{{ form.billingAddress.address.vars.id }}">Adresse</label>
+
+                <div class="form-error">
+                    {{ form_errors(form.billingAddress.address)}}
+                </div>
+            </div>
+
+            <div class="input-field">
+                <input type="text" name="{{ form.billingAddress.complementAddress.vars.full_name }}" required id="{{ form.billingAddress.complementAddress.vars.id }}">
+                    
+                <label for="{{ form.billingAddress.complementAddress.vars.id }}">Complément adr.</label>
+
+                <div class="form-error">
+                    {{ form_errors(form.billingAddress.complementAddress)}}
+                </div>
+            </div>
+
+            <div class="input-field">
+                <input type="text" name="{{ form.billingAddress.city.vars.full_name }}" required id="{{ form.billingAddress.city.vars.id }}">
+            
+                <label for="{{ form.billingAddress.city.vars.id }}">Ville</label>
+
+                <div class="form-error">
+                    {{ form_errors(form.billingAddress.city)}}
+                </div>
+            </div>
+
+            <div class="input-field">
+                <input type="text" name="{{ form.billingAddress.postalCode.vars.full_name }}" required id="{{ form.billingAddress.postalCode.vars.id }}">
+            
+                <label for="{{ form.billingAddress.postalCode.vars.id }}">Code postal</label>
+
+                <div class="form-error">
+                    {{ form_errors(form.billingAddress.postalCode)}}
+                </div>
+            </div>
+
+            <div class="input-field">
+                <select name="{{ form.billingAddress.country.vars.full_name }}" required>
+                    {% for choice in form.billingAddress.country.vars.choices %}
+                        <option value="{{ choice.value }}" {% if choice.value == form.billingAddress.country.vars.value %}selected{% endif %}>
+                            {{ choice.label }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <label for="{{ form.billingAddress.country.vars.id }}">Pays</label>
+
+                <div class="form-error">
+                    {{ form_errors(form.billingAddress.country)}}
+                </div>
+            </div>
+
+            <div class="input-field">
+                <input type="text" name="{{ form.billingAddress.phone.vars.full_name }}" required id="{{ form.billingAddress.phone.vars.id }}" value="{{ form.billingAddress.phone.vars.value}}">
+            
+                <label for="{{ form.billingAddress.phone.vars.id }}">Téléphone</label>
+
+                <div class="form-error">
+                    {{ form_errors(form.billingAddress.phone)}}
+                </div>
+            </div>
+
+            <div class="input-field">
+                <input type="text" name="{{ form.email.vars.full_name }}" required id="{{ form.email.vars.id }}" value="{{ form.email.vars.value}}">
+            
+                <label for="{{ form.email.vars.id }}">Email</label>
+
+                <div class="form-error">
+                    {{ form_errors(form.email)}}
+                </div>
+            </div>
+
+            <div class="input-field">
+                <input type="text" name="{{ form.confirmationEmail.vars.full_name }}" required id="{{ form.confirmationEmail.vars.id }}" value="{{ form.confirmationEmail.vars.value}}">
+            
+                <label for="{{ form.confirmationEmail.vars.id }}">Confirmation email</label>
+
+                <div class="form-error">
+                    {{ form_errors(form.confirmationEmail)}}
+                </div>
+            </div>
+        </div>
+    </div>
+    <ul class="collapsible" id="delivery-address">
+        <li>
+            <div class="collapsible-header"><i class="material-icons">markunread_mailbox</i>Adresse de livraison différente ?</div>
+            <div class="collapsible-body">
+            <div class="input-field">
+                <input type="text" name="{{ form.deliveryAddress.firstname.vars.full_name }}" class="delivery-address" id="{{ form.deliveryAddress.firstname.vars.id }}" value="{{ form.deliveryAddress.firstname.vars.value}}">
+            
+                <label for="{{ form.deliveryAddress.firstname.vars.id }}">Prénom</label>
+
+                <div class="form-error">
+                    {{ form_errors(form.deliveryAddress.firstname)}}
+                </div>
+            </div>
+
+            <div class="input-field">
+                <input type="text" name="{{ form.deliveryAddress.lastname.vars.full_name }}" class="delivery-address" id="{{ form.deliveryAddress.lastname.vars.id }}" value="{{ form.deliveryAddress.lastname.vars.value}}">
+            
+                <label for="{{ form.deliveryAddress.lastname.vars.id }}">Nom</label>
+
+                <div class="form-error">
+                    {{ form_errors(form.deliveryAddress.lastname)}}
+                </div>
+            </div>
+
+            <div class="input-field">
+                <input type="text" name="{{ form.deliveryAddress.address.vars.full_name }}" class="delivery-address" id="{{ form.deliveryAddress.address.vars.id }}" value="{{ form.deliveryAddress.address.vars.value}}">
+            
+                <label for="{{ form.deliveryAddress.address.vars.id }}">Adresse</label>
+
+                <div class="form-error">
+                    {{ form_errors(form.deliveryAddress.address)}}
+                </div>
+            </div>
+
+            <div class="input-field">
+                <input type="text" name="{{ form.deliveryAddress.complementAddress.vars.full_name }}" class="delivery-address" id="{{ form.deliveryAddress.complementAddress.vars.id }}" value="{{ form.deliveryAddress.complementAddress.vars.value}}">
+                    
+                <label for="{{ form.deliveryAddress.complementAddress.vars.id }}">Complément adr.</label>
+
+                <div class="form-error">
+                    {{ form_errors(form.deliveryAddress.complementAddress)}}
+                </div>
+            </div>
+
+            <div class="input-field">
+                <input type="text" name="{{ form.deliveryAddress.city.vars.full_name }}" class="delivery-address" id="{{ form.deliveryAddress.city.vars.id }}" value="{{ form.deliveryAddress.city.vars.value}}">
+            
+                <label for="{{ form.deliveryAddress.city.vars.id }}">Ville</label>
+
+                <div class="form-error">
+                    {{ form_errors(form.deliveryAddress.city)}}
+                </div>
+            </div>
+
+            <div class="input-field">
+                <input type="text" name="{{ form.deliveryAddress.postalCode.vars.full_name }}" class="delivery-address" id="{{ form.deliveryAddress.postalCode.vars.id }}" value="{{ form.deliveryAddress.postalCode.vars.value}}">
+            
+                <label for="{{ form.deliveryAddress.postalCode.vars.id }}">Code postal</label>
+
+                <div class="form-error">
+                    {{ form_errors(form.deliveryAddress.postalCode)}}
+                </div>
+            </div>
+
+            <div class="input-field">
+                <select name="{{ form.deliveryAddress.country.vars.full_name }}" class="delivery-address">
+                    {% for choice in form.deliveryAddress.country.vars.choices %}
+                        <option value="{{ choice.value }}" {% if choice.value == form.deliveryAddress.country.vars.value %}selected{% endif %}>
+                            {{ choice.label }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <label for="{{ form.deliveryAddress.country.vars.id }}">Pays</label>
+
+                <div class="form-error">
+                    {{ form_errors(form.deliveryAddress.country)}}
+                </div>
+            </div>
+
+            <div class="input-field">
+                <input type="text" name="{{ form.deliveryAddress.phone.vars.full_name }}" class="delivery-address" id="{{ form.deliveryAddress.phone.vars.id }}" value="{{ form.deliveryAddress.phone.vars.value}}">
+            
+                <label for="{{ form.deliveryAddress.phone.vars.id }}">Téléphone</label>
+
+                <div class="form-error">
+                    {{ form_errors(form.deliveryAddress.phone)}}
+                </div>
+            </div>
+            </div>
+        </li>
+    </ul>
+</div>
+{# Etape 3 #}
+<div class="card step_3">
+    <div class="card-content">
+        <span class="card-title color_product_primary center-align">Étape 3</span>
+        <p class="h6 center-align">Choisissez un paiement</p>
+        <ul class="collapsible">
+            {# <li class="active">
+                <div class="collapsible-header"><i class="fas fa-credit-card"></i>Payer avec la Carte Bancaire</div>
+                <div class="collapsible-body card-form">
+                    <div class="row">
+                        <div class="center-align">
+                            <button type="submit" name="order[payment_method]" value="lpmonetico" class="btn-large btn-block waves-effect waves-light">Continuer</button>
+                            <p>J'accepte les <a href="https://feelwellshop.com/fr/conditions-generales-de-ventes" target="_blank">conditions générales de vente</a></p>
+                            <img class="responsive-img monetico" src="{{ asset('images/paiement-securise-stripe.jpeg') }}" alt="Stripe protège vos achats">
+                        </div>
+                    </div>
+                </div>
+            </li> #}
+            <li>
+                <div class="collapsible-header"><i class="fab fa-cc-paypal"></i>Payer avec Stripe</div>
+                <div class="collapsible-body">
+                    <div class="row">
+                        <div class="center-align">
+
+                            <input type="hidden" name="{{ form.paymentStatus.vars.full_name }}" id="payment-status" value="{{ form.paymentStatus.vars.value }}">
+                            
+                            <div id="payment-element">
+                            </div>
+                            <button id="submit-stripe">
+                            <div class="spinner hidden" id="spinner"></div>
+                            <span id="button-text">Pay now</span>
+                            </button>
+
+                            <p>J'accepte les <a href="https://feelwellshop.com/fr/conditions-generales-de-ventes" target="_blank">conditions générales de vente</a></p>
+                        </div>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
